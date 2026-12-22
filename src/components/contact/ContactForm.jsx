@@ -1,19 +1,82 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { CheckCircle2 } from 'lucide-react'
+import { CheckCircle2, LoaderCircle } from 'lucide-react'
 import { CtaButton } from '../ui/CtaButton.jsx'
 
 const budgets = ['Under ₹1L', '₹1L – 5L', '₹5L – 15L', '₹15L+']
 const interests = ['Technical Development', 'Digital Marketing', 'Both']
 
+const messages = {
+  name: 'Please enter your name.',
+  email: 'Please enter a valid email, like jane@company.com.',
+  message: 'Please tell us a little about your project.',
+}
+
+const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
+
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [errors, setErrors] = useState({})
+  const [failed, setFailed] = useState(false)
+  const formRef = useRef(null)
+  const dirty = useRef(false)
   const [budget, setBudget] = useState(budgets[1])
   const [interest, setInterest] = useState(interests[2])
 
-  const handleSubmit = (e) => {
+  // Ask before closing the tab with a half-written message.
+  useEffect(() => {
+    const warn = (e) => {
+      if (dirty.current) e.preventDefault()
+    }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [])
+
+  const showErrors = (fields) => {
+    setErrors(Object.fromEntries(fields.map((f) => [f, messages[f]])))
+    formRef.current?.elements[fields[0]]?.focus()
+  }
+
+  const handleChange = (e) => {
+    dirty.current = true
+    const { name } = e.target
+    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: undefined }))
+  }
+
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setSubmitted(true)
+    if (sending) return
+    setFailed(false)
+
+    const data = new FormData(e.currentTarget)
+    for (const [key, value] of [...data]) data.set(key, value.trim())
+    data.set('interest', interest)
+    data.set('budget', budget)
+
+    const invalid = Object.keys(messages).filter((f) =>
+      f === 'email' ? !isEmail(data.get(f)) : !data.get(f),
+    )
+    if (invalid.length) return showErrors(invalid)
+
+    setErrors({})
+    setSending(true)
+    try {
+      const res = await fetch(`${import.meta.env.BASE_URL}contact.php`, { method: 'POST', body: data })
+      const result = await res.json()
+      if (result.ok === true) {
+        dirty.current = false
+        setSubmitted(true)
+      } else if (result.fields?.length) {
+        showErrors(result.fields)
+      } else {
+        setFailed(true)
+      }
+    } catch {
+      setFailed(true)
+    } finally {
+      setSending(false)
+    }
   }
 
   return (
@@ -22,6 +85,7 @@ export default function ContactForm() {
         {submitted ? (
           <motion.div
             key="success"
+            role="status"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
@@ -59,7 +123,10 @@ export default function ContactForm() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
+            ref={formRef}
             onSubmit={handleSubmit}
+            onChange={handleChange}
+            noValidate
             className="space-y-10"
           >
             <div>
@@ -72,10 +139,10 @@ export default function ContactForm() {
             </div>
 
             <div className="grid gap-8 sm:grid-cols-2">
-              <Field label="Full Name" name="name" placeholder="Jane Doe" required />
-              <Field label="Business Email" name="email" type="email" placeholder="jane@company.com" required />
-              <Field label="Phone" name="phone" type="tel" placeholder="+91 00000 00000" />
-              <Field label="Company" name="company" placeholder="Company name" />
+              <Field label="Full Name" name="name" placeholder="Jane Doe…" autoComplete="name" error={errors.name} required />
+              <Field label="Business Email" name="email" type="email" placeholder="jane@company.com…" autoComplete="email" spellCheck={false} error={errors.email} required />
+              <Field label="Phone" name="phone" type="tel" placeholder="+91 00000 00000…" autoComplete="tel" />
+              <Field label="Company" name="company" placeholder="Company name…" autoComplete="organization" />
             </div>
 
             <div className="grid gap-8 sm:grid-cols-2">
@@ -92,17 +159,46 @@ export default function ContactForm() {
                 name="message"
                 rows={4}
                 required
+                maxLength={5000}
+                aria-invalid={Boolean(errors.message)}
+                aria-describedby={errors.message ? 'message-error' : undefined}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) formRef.current?.requestSubmit()
+                }}
                 placeholder="What are you looking to build or grow?"
                 className="w-full resize-none border-b border-line bg-transparent py-3 text-base text-bone placeholder:text-mute outline-none transition-colors focus:border-brand focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ink sm:text-sm"
               />
+              <FieldError id="message-error">{errors.message}</FieldError>
             </div>
 
-            <CtaButton
-              type="submit"
-              className="hover:shadow-[0_0_45px_-8px_var(--color-brand)]"
-            >
-              Send Message
-            </CtaButton>
+            {/* Spam trap: hidden from people, filled in by bots. */}
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="website">Leave this empty</label>
+              <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+            </div>
+
+            <div>
+              <CtaButton
+                type="submit"
+                disabled={sending}
+                aria-busy={sending}
+                icon={sending ? Spinner : undefined}
+                className="hover:shadow-[0_0_45px_-8px_var(--color-brand)] disabled:cursor-wait disabled:opacity-70"
+              >
+                Send Message
+              </CtaButton>
+              <p role="alert" className="mt-5 max-w-md text-sm leading-relaxed text-red-300 empty:hidden">
+                {failed && (
+                  <>
+                    Your message wasn’t sent. Please try again, or email us at{' '}
+                    <a href="mailto:ceo@offoratech.com" className="font-semibold text-bone underline underline-offset-4">
+                      ceo@offoratech.com
+                    </a>
+                    .
+                  </>
+                )}
+              </p>
+            </div>
           </motion.form>
         )}
       </AnimatePresence>
@@ -110,7 +206,19 @@ export default function ContactForm() {
   )
 }
 
-function Field({ label, name, type = 'text', placeholder, required }) {
+function Spinner(props) {
+  return <LoaderCircle {...props} className={`${props.className ?? ''} animate-spin`} />
+}
+
+function FieldError({ id, children }) {
+  return (
+    <p id={id} aria-live="polite" className="mt-2 text-sm text-red-300 empty:hidden">
+      {children}
+    </p>
+  )
+}
+
+function Field({ label, name, type = 'text', error, ...props }) {
   return (
     <div>
       <label htmlFor={name} className="mb-3 block text-xs font-semibold uppercase tracking-[0.2em] text-mute">
@@ -120,10 +228,13 @@ function Field({ label, name, type = 'text', placeholder, required }) {
         id={name}
         name={name}
         type={type}
-        required={required}
-        placeholder={placeholder}
+        maxLength={150}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? `${name}-error` : undefined}
+        {...props}
         className="w-full border-b border-line bg-transparent py-3 text-base text-bone placeholder:text-mute outline-none transition-colors focus:border-brand focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-2 focus-visible:ring-offset-ink sm:text-sm"
       />
+      <FieldError id={`${name}-error`}>{error}</FieldError>
     </div>
   )
 }
@@ -139,6 +250,7 @@ function SelectPills({ label, options, value, onChange }) {
           <button
             key={option}
             type="button"
+            aria-pressed={value === option}
             data-cursor-hover
             onClick={() => onChange(option)}
             className={`rounded-full border px-4 py-2.5 text-xs font-medium transition-colors active:scale-95 ${

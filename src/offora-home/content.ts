@@ -2,7 +2,7 @@
 // Client logos are re-exported from the project's existing data source
 // (src/data/clients.js) rather than duplicated here, so this page and
 // TrustedBy/Testimonials elsewhere on the site can never drift apart.
-import { clients } from '../data/clients.js'
+import { clients, logoWallClients } from '../data/clients.js'
 import offoraReel from '../assets/reels/DZ96-7xzaEK_reel.mp4'
 import offoraPoster from '../assets/reels/thumbnails/Offora.jpg'
 import beetzoReel from '../assets/reels/Beetzo.mp4'
@@ -20,7 +20,7 @@ import aasifeTestimonialPoster from '../assets/reels/thumbnails/Aasife-Testimoni
 import podcastPromo from '../assets/reels/Podcast-Promo.mp4'
 import podcastPromoPoster from '../assets/reels/thumbnails/Podcast-Promo.jpg'
 
-export { clients }
+export { clients, logoWallClients }
 
 export const contactEmail = 'ceo@offoratech.com'
 

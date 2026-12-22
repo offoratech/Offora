@@ -1192,7 +1192,7 @@
     flex-wrap: wrap;
     width: auto;
   }
-  .offora-home .clientwall__track > :nth-child(n + 15) {
+  .offora-home .clientwall__track > :nth-child(n + 10) {
     display: none;
   }
 }

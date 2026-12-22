@@ -27,8 +27,8 @@ jobs:
         run: npm ci
       - name: Build site
         run: npm run build
-      - name: Add SPA fallback
-        run: cp dist/index.html dist/404.html
+        env:
+          SITE_BASE: /Offora/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

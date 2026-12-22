@@ -15,6 +15,11 @@ import beetzoReel2 from '../assets/reels/Beetzo-2.mp4'
 import lifeOfServer from '../assets/reels/Life-of-Server-Aasife.mp4'
 import narpaviReel from '../assets/reels/Narpavi.mp4'
 import podcastPromo from '../assets/reels/Podcast-Promo.mp4'
+import diwaliOffers from '../assets/reels/Aasife-Diwali-Offers.mp4'
+import americanChopsuey from '../assets/reels/Aasife-American-Chopsuey.mp4'
+import reshmiKabab from '../assets/reels/Aasife-Reshmi-Kabab.mp4'
+import velmayilMasterClass from '../assets/reels/Velmayil-Master-Class-Day-1.mp4'
+import smcetVidyarambam from '../assets/reels/SMCET-Vidyarambam.mp4'
 
 import offoraPoster from '../assets/reels/thumbnails/Offora.jpg'
 import asifePoster from '../assets/reels/thumbnails/Asife.jpg'
@@ -33,6 +38,11 @@ import beetzoPoster2 from '../assets/reels/thumbnails/Beetzo-2.jpg'
 import lifeOfServerPoster from '../assets/reels/thumbnails/Life-of-Server-Aasife.jpg'
 import narpaviPoster from '../assets/reels/thumbnails/Narpavi.jpg'
 import podcastPromoPoster from '../assets/reels/thumbnails/Podcast-Promo.jpg'
+import diwaliOffersPoster from '../assets/reels/thumbnails/Aasife-Diwali-Offers.jpg'
+import americanChopsueyPoster from '../assets/reels/thumbnails/Aasife-American-Chopsuey.jpg'
+import reshmiKababPoster from '../assets/reels/thumbnails/Aasife-Reshmi-Kabab.jpg'
+import velmayilMasterClassPoster from '../assets/reels/thumbnails/Velmayil-Master-Class-Day-1.jpg'
+import smcetVidyarambamPoster from '../assets/reels/thumbnails/SMCET-Vidyarambam.jpg'
 
 export const galleryCategories = [
   {
@@ -50,6 +60,11 @@ export const galleryCategories = [
       { id: 'reel-aasife-testimonial', title: 'Aasife Biriyani - Customer Testimonial', video: aasifeTestimonial, poster: aasifeTestimonialPoster },
       { id: 'reel-life-of-server', title: 'Aasife Biriyani - Life of a Server', video: lifeOfServer, poster: lifeOfServerPoster },
       { id: 'reel-narpavi', title: 'Narpavi - Brand Reel', video: narpaviReel, poster: narpaviPoster },
+      { id: 'reel-aasife-diwali', title: 'Aasife Biriyani - Diwali Offers', video: diwaliOffers, poster: diwaliOffersPoster },
+      { id: 'reel-aasife-chopsuey', title: 'Aasife Biriyani - American Chopsuey', video: americanChopsuey, poster: americanChopsueyPoster },
+      { id: 'reel-aasife-reshmi-kabab', title: 'Aasife Biriyani - Reshmi Kabab', video: reshmiKabab, poster: reshmiKababPoster },
+      { id: 'reel-velmayil-master-class', title: 'Velmayil Makeup Studio - Master Class Day 1', video: velmayilMasterClass, poster: velmayilMasterClassPoster },
+      { id: 'reel-smcet-vidyarambam', title: 'St. Michael College - Digital Vidyarambam', video: smcetVidyarambam, poster: smcetVidyarambamPoster },
     ],
   },
   {

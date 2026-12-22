@@ -1,5 +1,6 @@
 import { Mail, Phone, Clock, MapPin } from 'lucide-react'
 import { team } from '../../data/team.js'
+import { addressLine, mapUrl } from '../../data/business.js'
 import TextReveal from '../ui/TextReveal.jsx'
 import Kicker from '../ui/Kicker.jsx'
 
@@ -47,13 +48,25 @@ export default function ContactInfo() {
       </div>
 
       <div className="flex flex-col gap-4 text-sm text-bone/80 sm:flex-row sm:gap-10">
-        <div className="flex items-center gap-3">
-          <Clock size={15} className="text-mute" />
+        <div className="flex items-start gap-3">
+          <Clock size={15} className="mt-0.5 shrink-0 text-mute" />
           Mon – Sat, 9:00 AM – 7:00 PM IST
         </div>
-        <div className="flex items-center gap-3">
-          <MapPin size={15} className="text-mute" />
-          Tamil Nadu, India - Serving clients worldwide
+        <div className="flex items-start gap-3">
+          <MapPin size={15} className="mt-0.5 shrink-0 text-mute" />
+          <div>
+            <a
+              href={mapUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor-hover
+              className="underline-offset-4 transition-colors hover:text-brand hover:underline"
+            >
+              <address className="not-italic">{addressLine}</address>
+              <span className="sr-only"> (opens Google Maps)</span>
+            </a>
+            <p className="mt-1 text-mute">Serving clients worldwide</p>
+          </div>
         </div>
       </div>
     </div>

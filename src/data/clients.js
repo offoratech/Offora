@@ -12,6 +12,10 @@ import narpaviLogo from '../assets/clients/narpavi.jpg'
 import nimigloLogo from '../assets/clients/nimiglo.jpg'
 import stMichaelLogo from '../assets/clients/st-michael.jpg'
 import velmayilMakeupStudioLogo from '../assets/clients/velmayil-makeup-studio.jpg'
+import vijayalakshmiKaruppasamyLogo from '../assets/clients/vijayalakshmi-karuppasamy.jpg'
+import apsaraMobilesLogo from '../assets/clients/apsara-mobiles.jpg'
+import brofflesLogo from '../assets/clients/broffles.jpg'
+import ninaivootumLogo from '../assets/clients/ninaivootum.jpg'
 
 export const clients = [
   { id: 'hidude', name: 'Hidude', logo: hidudeLogo },
@@ -22,10 +26,20 @@ export const clients = [
   { id: '700ml-juice-shop', name: '700ML Juice Shop', logo: juiceShopLogo },
   { id: 'hapilocal', name: 'Hapilocal', logo: hapilocalLogo },
   { id: 'karaikudi-helping-minds', name: "Karaikudi Helping Mind's", logo: karaikudiHelpingMindsLogo },
-  { id: 'me', name: 'Me', logo: meLogo },
+  { id: 'manju-selections', name: 'Manju Selections', logo: meLogo },
   { id: 'coolnool-fashion', name: 'Coolnool Fashion', logo: coolnoolFashionLogo },
   { id: 'narpavi', name: 'Narpavi', logo: narpaviLogo },
   { id: 'nimiglo', name: 'Nimiglo', logo: nimigloLogo },
   { id: 'st-michael', name: 'St. Michael College of Engineering and Technology', logo: stMichaelLogo },
   { id: 'velmayil-makeup-studio', name: 'Velmayil Makeup Studio', logo: velmayilMakeupStudioLogo },
+]
+
+// Shown in the homepage logo wall only. Kept out of `clients` because the
+// footer and the homepage stats count that list.
+export const logoWallClients = [
+  ...clients,
+  { id: 'vijayalakshmi-karuppasamy', name: 'Vijayalakshmi Karuppasamy', logo: vijayalakshmiKaruppasamyLogo },
+  { id: 'apsara-mobiles', name: 'Apsara Mobiles', logo: apsaraMobilesLogo },
+  { id: 'broffles', name: 'Broffles', logo: brofflesLogo },
+  { id: 'ninaivootum', name: 'Ninaivootum', logo: ninaivootumLogo },
 ]

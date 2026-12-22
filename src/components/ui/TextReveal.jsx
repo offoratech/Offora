@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { motion } from 'framer-motion'
 import { cn } from '../../utils/cn.js'
 
@@ -39,11 +40,15 @@ export default function TextReveal({
       className={cn('inline-flex flex-wrap', className)}
     >
       {words.map((w, i) => (
-        <span key={i} className="overflow-hidden pb-[0.18em] pr-[0.28em] last:pr-0">
-          <motion.span variants={wordVariant} className="inline-block">
-            {w}
-          </motion.span>
-        </span>
+        <Fragment key={i}>
+          {/* Not visible in a flex row, but keeps words apart for search engines and screen readers. */}
+          {i > 0 && ' '}
+          <span className="overflow-hidden pb-[0.18em] pr-[0.28em] last:pr-0">
+            <motion.span variants={wordVariant} className="inline-block">
+              {w}
+            </motion.span>
+          </span>
+        </Fragment>
       ))}
     </motion.span>
   )

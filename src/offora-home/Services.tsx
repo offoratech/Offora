@@ -20,7 +20,7 @@ const icons: Record<string, typeof Code2> = { technical: Code2, marketing: Megap
 export function Services() {
   const root = useRef<HTMLElement>(null)
   const groups = serviceGroups as Group[]
-  const [active, setActive] = useState(() => (window.location.hash === '#marketing' ? 1 : 0))
+  const [active, setActive] = useState(() => (typeof window !== 'undefined' && window.location.hash === '#marketing' ? 1 : 0))
   const [open, setOpen] = useState<number | null>(0)
   const group = groups[active]
   const Icon = icons[group.id]

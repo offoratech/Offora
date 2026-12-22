@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { clients } from './content'
+import { logoWallClients } from './content'
 import { Eyebrow } from './Eyebrow'
 
 type Client = { id: string; name: string; logo: string }
@@ -11,7 +11,7 @@ type Client = { id: string; name: string; logo: string }
  */
 export function ClientWall() {
   const [paused, setPaused] = useState(false)
-  const list = clients as Client[]
+  const list = logoWallClients as Client[]
   const half = Math.ceil(list.length / 2)
   const rows = [list.slice(0, half), list.slice(half)]
 

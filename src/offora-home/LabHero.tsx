@@ -95,8 +95,8 @@ export function LabHero() {
 
         <div className="lab-hero__content wrap">
           <h1 id="oh-hero-title" className="lab-hero__title">
-            <span className="line"><span>We build it.</span></span>
-            <span className="line"><span>We market it.</span></span>
+            <span className="line"><span>We build it.</span></span>{' '}
+            <span className="line"><span>We market it.</span></span>{' '}
             <span className="line line--accent"><span>Same team.</span></span>
           </h1>
           <p className="lab-hero__sub">

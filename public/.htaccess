@@ -1,0 +1,19 @@
+# Hostinger (Apache/LiteSpeed) rules for offoratech.com
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# One address for search engines: www and trailing slashes redirect
+RewriteCond %{HTTP_HOST} ^www\.offoratech\.com$ [NC]
+RewriteRule ^(.*)$ https://offoratech.com/$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ https://offoratech.com/$1 [R=301,L]
+
+# /about serves about.html; anything without a file is a real 404
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^([a-z0-9-]+)$ /$1.html [L]
+</IfModule>
